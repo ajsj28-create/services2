@@ -1,0 +1,92 @@
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <h3>{{ isEditMode ? 'Update Student' : 'Add Student' }}</h3>
+          <p *ngIf="isEditMode" class="bg-warning text-white py-1 px-2 align-content-center">Edit mode enabled</p>
+        </div>
+        <form #studentForm="ngForm" (ngSubmit)="onStudentAdd()">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>First Name</mat-label>
+                <input
+                required
+                pattern="^[a-zA-Z]+$"
+                ngModel
+                name="fname"
+                matInput
+                #fnameControl="ngModel">
+                <mat-error *ngIf="fnameControl.dirty && fnameControl.invalid">
+                    Only alphabets are allowed
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Last Name</mat-label>
+                <input
+                required
+                pattern="^[A-Za-z]+$"
+                ngModel
+                name="lname"
+                matInput
+                #lnameControl="ngModel">
+                <mat-error *ngIf="lnameControl.dirty && lnameControl.invalid">
+                    Only alphabets are allowed
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Email</mat-label>
+                <input
+                required
+                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                ngModel
+                name="email"
+                matInput
+                #emailControl="ngModel">
+                <mat-error *ngIf="emailControl.dirty && emailControl.invalid">
+                    Invalid email format
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Contact</mat-label>
+                <input
+                required
+                pattern="^[6-9]\d{9}$"
+                ngModel
+                name="contact"
+                matInput
+                #contactControl="ngModel">
+                <mat-error *ngIf="contactControl.dirty && contactControl.invalid">
+                    Invalid contact number
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Is Active</mat-label>
+                <mat-select
+                required
+                ngModel
+                name="isActive"
+                >
+                  <mat-option value="Yes">Yes</mat-option>
+                  <mat-option value="No">No</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <div class="text-right">
+                <button 
+                *ngIf="!isEditMode"
+                mat-mini-fab color="primary">
+                    <mat-icon>add</mat-icon>
+                </button>
+                <button
+                (click)="onStudentUpdate()" 
+                *ngIf="isEditMode"
+                type="button" mat-mini-fab color="primary">
+                  <mat-icon>update</mat-icon>
+                </button>
+                <button
+                (click)="onCancel()" 
+                *ngIf="isEditMode"
+                type="button" mat-mini-fab class="bg-secondary text-white ml-2">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>                                            
+        </form>
+    </div>
+</div>

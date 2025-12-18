@@ -1,0 +1,24 @@
+<ul *ngIf="todoArray.length > 0; else noTodos" class="list-group">
+    <li 
+    *ngFor="let todo of todoArray; let i = index"
+    class="list-group-item d-flex justify-content-between align-items-center">
+    <span>{{ i +1 }}. {{ todo.todo }}</span>
+    <div class="button">
+        <button
+        (click)="onTodoEdit(todo)"
+        [disabled]="todo.id === editId"
+        mat-raised-button color="primary">Edit</button>
+        <button
+        (click)="onTodoDelete(todo)"
+        [disabled]="deleteBtnFlag"
+        mat-raised-button color="warn" class="ml-2">Delete</button>
+    </div>
+    </li>
+</ul>
+<ng-template #noTodos>
+    <ul class="list-group">
+        <li class="list-group-item">
+            <h4 class="mb-0">Add todos to get going...</h4>
+        </li>
+    </ul>
+</ng-template>

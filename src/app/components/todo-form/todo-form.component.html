@@ -1,0 +1,31 @@
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <h3>{{ isEditMode ? 'Update Todo' : 'Add Todo' }}</h3>
+            <p *ngIf="isEditMode" class="bg-warning text-white py-1 px-2 align-content-center">Edit mode enabled</p>
+        </div>
+        <form #todoForm="ngForm" (ngSubmit)="onTodoAdd()">
+            <mat-form-field class="w-100" appearance="fill">
+                <mat-label>Todo Item</mat-label>
+                <input
+                required 
+                ngModel
+                name="todo"
+                matInput>
+            </mat-form-field>
+            <div class="button text-right">
+                <button
+                *ngIf="!isEditMode"
+                mat-raised-button color="primary">Add Todo</button>
+                <button
+                (click)="onTodoUpdate()"
+                *ngIf="isEditMode"
+                type="button" mat-raised-button color="primary">Update Todo</button>
+                <button
+                (click)="onCancel()"
+                *ngIf="isEditMode"
+                type="button" mat-raised-button class="bg-secondary text-white ml-2">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>

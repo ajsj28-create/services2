@@ -1,0 +1,11 @@
+<p 
+[innerHTML]="data || 'Are you sure to delete?'"
+class="py-2"></p>
+<div class="button">
+    <button
+    (click)="onClose(true)"
+    mat-flat-button color="primary">Yes. Delete it!</button>
+    <button
+    (click)="onClose(false)"
+    mat-flat-button color="warn" class="ml-2">Cancel</button>
+</div>

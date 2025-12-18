@@ -1,0 +1,54 @@
+<div class="table table-responsive" *ngIf="studentArray.length > 0; else noStudents">
+    <table class="table-bordered bg-white w-100">
+        <thead>
+            <tr class="back-primary text-white">
+                <td>Sr.</td>
+                <td>Full Name</td>
+                <td>Email</td>
+                <td>Contact</td>
+                <td>Active</td>
+                <td>Edit</td>
+                <td>Delete</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let student of studentArray; let i = index">
+                <td>{{ i + 1 }}.</td>
+                <td>{{ student.fname }} {{ student.lname }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.contact }}</td>
+                <td class="text-center">
+                    <mat-icon
+                    [ngClass]="{
+                        'text-success': student.isActive === 'Yes',
+                        'text-danger': student.isActive === 'No'
+                    }"
+                    >circle</mat-icon>
+                </td>
+                <td class="text-center">
+                    <button
+                    [disabled]="student.id === editId" 
+                    (click)="onStudentEdit(student)"
+                    mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                </td>
+                <td class="text-center">
+                    <button 
+                    [disabled]="deleteFlag"
+                    (click)="onStudentDelete(student)"
+                    mat-mini-fab color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<ng-template #noStudents>
+    <ul class="list-group">
+        <li class="list-group-item">
+            <h4 class="mb-0">Add students to get going...</h4>
+        </li>
+    </ul>
+</ng-template>
